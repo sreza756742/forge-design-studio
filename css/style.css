@@ -490,4 +490,6 @@ body.no-scroll { overflow: hidden; }
 .addon-main input[type="checkbox"]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .base:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
-.foot img { margin-bottom: 16px; }
+.foot img { margin-bottom: 26px; }
+
+.foot .foot-logo { display: block; width: auto; margin-bottom: 26px; }

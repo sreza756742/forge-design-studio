@@ -74,7 +74,7 @@ def footer(P):
     return f'''<footer class="foot">
   <div class="wrap foot-inner">
     <div>
-      <img src="{P}assets/img/forge-header-ivory.svg" alt="Forge Design Studio" height="44">
+      <img class="foot-logo" src="{P}assets/img/forge-emblem-ivory.svg" alt="Forge Design Studio" height="44">
       <p>172 McLeod Road,<br>Te Atatu South, Auckland 0610<br>
       <a href="mailto:Hello@forgedesign.studio">Hello@forgedesign.studio</a></p>
     </div>

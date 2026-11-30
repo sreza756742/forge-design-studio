@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Forge Design Studio</title>
+<meta name="description" content="Case studies from Forge Design Studio: branding, print and websites.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Forge Design Studio home">
+    <img class="brand-logo" src="assets/img/forge-header-ivory.svg" alt="Forge Design Studio" height="32">
+  </a>
+  <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="studio.html">Our studio</a>
+      <div class="nav-item has-sub dd">
+        <a href="services.html">Services</a>
+        <button class="sub-toggle dd-tg" type="button" aria-expanded="false" aria-controls="services-sub" aria-label="Show services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-sub dd-p" id="services-sub">
+          <div class="dd-in">
+        <a class="dd-i" href="services/logo-design.html" style="--i:0">
+          <span class="dd-ic"><svg class="ic" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ci"><path d="M10 58C18 30 30 18 58 12"/><path d="M10 58L26 46M58 12L48 28"/><circle cx="26" cy="46" r="3" fill="currentColor"/><circle cx="48" cy="28" r="3" fill="currentColor"/></g><rect class="sq" x="4" y="52" width="12" height="12" rx="1" fill="var(--card,#F5F5F2)"/><rect class="sq" x="52" y="6" width="12" height="12" rx="1" fill="var(--card,#F5F5F2)"/></svg></span>
+          <span class="dd-t"><b>Logo design</b><small>Custom logos from a real local designer.</small><em>From $450</em></span>
+          <svg class="dd-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="dd-i" href="services/branding.html" style="--i:1">
+          <span class="dd-ic"><svg class="ic" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ci"><rect x="6" y="14" width="30" height="50" rx="3"/><path d="M6 46h30M14 54h14"/></g><g class="sq fan"><rect x="30" y="8" width="30" height="50" rx="3" fill="var(--card,#F5F5F2)"/><path d="M30 40h30M38 48h14"/><circle cx="45" cy="24" r="7"/></g></svg></span>
+          <span class="dd-t"><b>Branding</b><small>Colours, type, stationery and the rules that hold it together.</small><em>Full identity packs</em></span>
+          <svg class="dd-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="dd-i" href="services/websites.html" style="--i:2">
+          <span class="dd-ic"><svg class="ic" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ci"><rect x="4" y="10" width="64" height="50" rx="4"/><path d="M4 22h64"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/><circle cx="18" cy="16" r="1.4" fill="currentColor"/><path d="M14 32h22M14 40h16M14 50h10"/></g><path class="sq" d="M52 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="currentColor"/></svg></span>
+          <span class="dd-t"><b>Websites</b><small>Custom, mobile-first sites built to be found.</small><em>From $2,500</em></span>
+          <svg class="dd-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="dd-i" href="services/website-plans.html" style="--i:3">
+          <span class="dd-ic"><svg class="ic" viewBox="0 0 72 72" fill="none" stroke="#586476" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sq"><path d="M60 30A25 25 0 0 0 14 22"/><path d="M14 10v12h12"/><path d="M12 42a25 25 0 0 0 46 8"/><path d="M58 62V50H46"/></g><g class="ci" stroke="#F5F5F2"><rect x="24" y="26" width="24" height="20" rx="2"/><path d="M24 32h24"/></g></svg></span>
+          <span class="dd-t"><b>Website plans</b><small>Designed, hosted and kept growing for you.</small><em>From $149/mo</em></span>
+          <svg class="dd-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+          </div>
+          <div class="dd-f">
+            <a href="services.html">All services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="build.html" data-open-builder>Price my package <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <a href="work.html" class="on">Our work</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html" class="nav-login">Client login</a>
+  </nav>
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+  <a class="btn btn-blue nav-cta" href="build.html" data-open-builder>Build your package <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+<section class="page-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Work</span></nav>
+        <h1 class="h1">Brands we've <em>built.</em></h1>
+        <p class="sub">Real businesses, real files. Tap any project to see the pieces we made.</p>
+      </div>
+    </section>
+
+    <section class="sec wrap">
+      <div class="filters" role="group" aria-label="Filter case studies">
+        <button class="filter on" type="button" data-filter="all">All</button>
+        <button class="filter" type="button" data-filter="branding">Branding</button>
+        <button class="filter" type="button" data-filter="websites">Websites</button>
+        <button class="filter" type="button" data-filter="print">Print</button>
+      </div>
+      <div class="case-grid">
+        <button class="case-card reveal" type="button" data-title="Stones Sharp" data-tags="branding print" data-images="assets/img/stones-bottle.jpg,assets/img/stones-cabinets.jpg,assets/img/stones-cards.jpg,assets/img/stones-doors.jpg,assets/img/stones-sharp.jpg,assets/img/stones-sign.jpg,assets/img/stones-wall.jpg">
+          <img src="assets/img/stones-bottle.jpg" alt="Stones Sharp case study" loading="lazy">
+          <span class="case-meta"><b>Stones Sharp</b><span>branding · print</span></span>
+        </button>
+    <button class="case-card reveal" type="button" data-title="Tactical Tradie" data-tags="branding print" data-images="assets/img/tt-banner.jpg,assets/img/tt-cards.jpg,assets/img/tt-email.jpg,assets/img/tt-flags.jpg,assets/img/tt-ute.jpg,assets/img/tt-vest.jpg">
+          <img src="assets/img/tt-banner.jpg" alt="Tactical Tradie case study" loading="lazy">
+          <span class="case-meta"><b>Tactical Tradie</b><span>branding · print</span></span>
+        </button>
+    <button class="case-card reveal" type="button" data-title="Launchpad" data-tags="branding websites" data-images="assets/img/lp-apron.jpg,assets/img/lp-building.jpg,assets/img/lp-cubby.jpg,assets/img/lp-paint.jpg,assets/img/lp-room.jpg,assets/img/lp-slide.jpg">
+          <img src="assets/img/lp-apron.jpg" alt="Launchpad case study" loading="lazy">
+          <span class="case-meta"><b>Launchpad</b><span>branding · websites</span></span>
+        </button>
+    <button class="case-card reveal" type="button" data-title="Finance With Me" data-tags="branding print" data-images="assets/img/fwm-cards.jpg,assets/img/fwm-email.jpg,assets/img/fwm-folder.jpg,assets/img/fwm-keys.jpg,assets/img/fwm-letterhead.jpg,assets/img/fwm-shirt.jpg">
+          <img src="assets/img/fwm-cards.jpg" alt="Finance With Me case study" loading="lazy">
+          <span class="case-meta"><b>Finance With Me</b><span>branding · print</span></span>
+        </button>
+    <button class="case-card reveal" type="button" data-title="Custom Build" data-tags="branding websites" data-images="assets/img/cb-fleet.jpg,assets/img/cb-hoarding.jpg,assets/img/cb-plans.jpg,assets/img/cb-saw.jpg,assets/img/cb-team.jpg,assets/img/cb-wagon.jpg">
+          <img src="assets/img/cb-fleet.jpg" alt="Custom Build case study" loading="lazy">
+          <span class="case-meta"><b>Custom Build</b><span>branding · websites</span></span>
+        </button>
+    <button class="case-card reveal" type="button" data-title="Inst Glass" data-tags="branding print" data-images="assets/img/ig-email.jpg,assets/img/ig-house.jpg,assets/img/ig-install.jpg,assets/img/ig-shower.jpg,assets/img/ig-stair.jpg,assets/img/ig-ute.jpg">
+          <img src="assets/img/ig-email.jpg" alt="Inst Glass case study" loading="lazy">
+          <span class="case-meta"><b>Inst Glass</b><span>branding · print</span></span>
+        </button>
+    <button class="case-card reveal" type="button" data-title="Great Southern Caravans" data-tags="branding websites" data-images="assets/img/gs-booking.jpg,assets/img/gs-cards.jpg,assets/img/gs-coast.jpg,assets/img/gs-facebook.jpg,assets/img/gs-flyer.jpg,assets/img/gs-van.jpg">
+          <img src="assets/img/gs-booking.jpg" alt="Great Southern Caravans case study" loading="lazy">
+          <span class="case-meta"><b>Great Southern Caravans</b><span>branding · websites</span></span>
+        </button>
+    <button class="case-card reveal" type="button" data-title="Allie" data-tags="branding" data-images="assets/img/allie-hero.jpg,assets/img/allie-1.jpg,assets/img/allie-2.jpg,assets/img/allie-driver.jpg,assets/img/allie-keyring.jpg,assets/img/allie-laptop.jpg,assets/img/allie-shirt.jpg">
+          <img src="assets/img/allie-hero.jpg" alt="Allie case study" loading="lazy">
+          <span class="case-meta"><b>Allie</b><span>branding</span></span>
+        </button>
+    <button class="case-card reveal" type="button" data-title="Fiddes" data-tags="branding print" data-images="assets/img/fiddes-hero.jpg,assets/img/fiddes-1.jpg,assets/img/fiddes-2.jpg">
+          <img src="assets/img/fiddes-hero.jpg" alt="Fiddes case study" loading="lazy">
+          <span class="case-meta"><b>Fiddes</b><span>branding · print</span></span>
+        </button>
+    <button class="case-card reveal" type="button" data-title="Geeup" data-tags="branding websites" data-images="assets/img/geeup-hero.jpg,assets/img/geeup-1.jpg,assets/img/geeup-2.jpg">
+          <img src="assets/img/geeup-hero.jpg" alt="Geeup case study" loading="lazy">
+          <span class="case-meta"><b>Geeup</b><span>branding · websites</span></span>
+        </button>
+    <button class="case-card reveal" type="button" data-title="SKW" data-tags="branding" data-images="assets/img/skw-hero.jpg,assets/img/skw-1.jpg,assets/img/skw-2.jpg">
+          <img src="assets/img/skw-hero.jpg" alt="SKW case study" loading="lazy">
+          <span class="case-meta"><b>SKW</b><span>branding</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="cta-band">
+  <div class="wrap inner">
+    <div>
+      <h2>Your brand next?</h2>
+      <p class="sub">We would love to put your business in this gallery.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-lime" href="build.html" data-open-builder>Build your package <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-line" href="contact.html">Talk to Steve</a>
+    </div>
+  </div>
+</section>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <div class="lb-scrim"></div>
+      <div class="lb-panel" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+        <div class="lb-head">
+          <h3 id="lb-title" class="lb-title">Case study</h3>
+          <button class="lb-close" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="lb-shots"></div>
+      </div>
+    </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <img src="assets/img/forge-header-ivory.svg" alt="Forge Design Studio" height="44">
+      <p>172 McLeod Road,<br>Te Atatu South, Auckland 0610<br>
+      <a href="mailto:Hello@forgedesign.studio">Hello@forgedesign.studio</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="studio.html">Studio</a>
+      <a href="services.html">Services</a>
+      <a href="work.html">Work</a>
+      <a href="contact.html">Contact</a>
+      <a href="build.html">Build a package</a>
+    </nav>
+    <p class="foot-note">Forge Design Studio · <span data-year></span> · design and build in-house</p>
+  </div>
+</footer>
+
+<!-- ============ PACKAGE BUILDER ============ -->
+<div class="builder" id="builder" hidden>
+  <div class="builder-scrim" data-close-builder></div>
+  <div class="builder-panel" role="dialog" aria-modal="true" aria-labelledby="builder-title" aria-describedby="builder-desc">
+    <header class="builder-head">
+      <div>
+        <p class="eyebrow"><i></i>Build your package</p>
+        <h2 id="builder-title" class="builder-title">Price it in a minute.</h2>
+        <p id="builder-desc" class="builder-sub">Pick a base, add what you need, and watch the total move.</p>
+      </div>
+      <button class="builder-close" type="button" data-close-builder aria-label="Close builder">✕</button>
+    </header>
+
+    <div class="builder-body" id="build-screen">
+      <div class="builder-options">
+        <fieldset class="b-field">
+          <legend><b>1</b> Start with a package</legend>
+          <div class="bases" id="bases"></div>
+        </fieldset>
+        <fieldset class="b-field">
+          <legend><b>2</b> Add what you need</legend>
+          <div class="addons" id="addons"></div>
+        </fieldset>
+      </div>
+
+      <aside class="builder-summary" aria-live="polite">
+        <h3>Your package</h3>
+        <ul class="sum-lines" id="sum-lines"></ul>
+        <label class="switch">
+          <input type="checkbox" id="paynow">
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span>Pay now — save 3%</span>
+        </label>
+        <div class="sum-row sum-total"><span>Today</span><b id="total-today">$0</b></div>
+        <div class="sum-row sum-monthly" id="monthly-row" hidden><span>Then monthly</span><b id="total-monthly">$0/mo</b></div>
+        <p class="sum-save" id="sum-save" hidden></p>
+        <button class="btn btn-blue" type="button" id="review-btn">Review order</button>
+        <button class="btn btn-line" type="button" id="quote-btn">Copy quote</button>
+        <p class="sum-note">Demo build — nothing is charged and no card is requested.</p>
+      </aside>
+    </div>
+
+    <div class="builder-body builder-review" id="review-screen" hidden>
+      <div class="review-left">
+        <h3>Review your order</h3>
+        <ul class="review-lines" id="review-lines"></ul>
+        <div class="review-total">
+          <p><span>Due today</span><b id="review-today">$0</b></p>
+          <p id="review-monthly-row" hidden><span>Then monthly</span><b id="review-monthly">$0/mo</b></p>
+        </div>
+        <div class="fields">
+          <label>Name<input id="cust-name" autocomplete="name" placeholder="Steve Smith"></label>
+          <label>Email<input id="cust-email" type="email" autocomplete="email" placeholder="steve@business.co.nz"></label>
+          <label class="wide">Project notes<textarea id="cust-notes" rows="3" placeholder="Anything we should know about the business?"></textarea></label>
+        </div>
+      </div>
+      <aside class="builder-summary">
+        <h3>What happens next</h3>
+        <ol class="next-steps">
+          <li>This places a demo order on your machine only.</li>
+          <li>You get a receipt and a text copy to send on.</li>
+          <li>No payment is taken, no data leaves the browser.</li>
+        </ol>
+        <button class="btn btn-blue" type="button" id="place-order">Place demo order</button>
+        <button class="btn btn-line" type="button" id="back-btn">Back to builder</button>
+      </aside>
+    </div>
+
+    <div class="builder-done" id="done-screen" hidden>
+      <div class="done-mark" aria-hidden="true">✓</div>
+      <h3 id="done-title">Order placed</h3>
+      <p class="done-sub" id="done-sub"></p>
+      <pre class="receipt" id="receipt"></pre>
+      <div class="done-actions">
+        <button class="btn btn-blue" type="button" id="download-btn">Download receipt</button>
+        <button class="btn btn-line" type="button" data-close-builder>Close</button>
+      </div>
+      <p class="sum-note">Demo only — no payment was taken and nothing was sent anywhere.</p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

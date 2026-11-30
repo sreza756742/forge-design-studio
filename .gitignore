@@ -1,0 +1,8 @@
+# scratch / verification artefacts
+checks/
+_archive/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini

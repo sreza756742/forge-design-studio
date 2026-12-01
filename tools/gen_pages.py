@@ -57,7 +57,7 @@ def nav(P, active):
         return f'      <a href="{P}{href}"{on}>{label}</a>'
     return f'''<header class="nav">
   <a class="brand" href="{P}index.html" aria-label="Forge Design Studio home">
-    <img class="brand-logo" src="{P}assets/img/forge-logo-option-2-ivory.svg" alt="Forge Design Studio" height="32">
+    <img class="brand-logo" src="{P}assets/img/forge-logo-option-2-white.svg" alt="Forge Design Studio" height="32">
   </a>
   <nav class="nav-links" id="nav-links" aria-label="Main">
 {link("studio.html", "Our studio")}

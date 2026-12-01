@@ -94,7 +94,7 @@ export function initHero(canvas) {
   );
   logo.position.set(0, 0.12, 0.13);
   root.add(logo);
-  loadLogoTexture('assets/img/forge-lockup-ink.svg').then(res => {
+  loadLogoTexture('assets/img/forge-logo-option-2-white.svg').then(res => {
     if (!res) return;
     logo.material.map = res.texture;
     logo.material.opacity = 1;

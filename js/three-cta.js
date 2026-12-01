@@ -23,7 +23,7 @@ export function initCta(canvas) {
   mark.position.set(0, 0, -3.2);
   root.add(mark);
 
-  loadLogoTexture('assets/img/forge-lockup-ivory.svg', [255, 255, 255]).then(res => {
+  loadLogoTexture('assets/img/forge-logo-option-2-white.svg', [255, 255, 255]).then(res => {
     if (!res) return;
     mark.material.map = res.texture;
     mark.material.opacity = 0.12;

@@ -493,3 +493,140 @@ body.no-scroll { overflow: hidden; }
 .foot img { margin-bottom: 26px; }
 
 .foot .foot-logo { display: block; width: auto; margin-bottom: 26px; }
+
+/* ============================================================
+   Homepage review fixes — scoped to body.home only
+   ============================================================ */
+
+/* 1. Display headings break so the emphasised clause owns line two */
+.home .h2 em { display: block; }
+
+/* 2. Tighter band rhythm (was 130px top and bottom on every band) */
+.home .sec { padding-block: clamp(56px, 6vw, 84px); }
+.home .work-sec { padding: 84px 0 84px; }
+.home .cta { padding-block: clamp(96px, 10vw, 132px); }
+.home .head { margin-bottom: 36px; }
+.home #services .empire { grid-template-columns: 1fr; gap: 40px; align-items: start; }
+.home #services .empire-copy { max-width: 100%; }
+.home #services .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* 3. Package cards 1–3 are dark; the monthly card keeps the blue fill */
+.home .ptile {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--fg);
+}
+.home .ptile::before { background: #26272B; }
+.home .ptile h3 { color: var(--fg); }
+.home .ptile p { color: var(--muted); }
+.home .ptile .from { color: var(--fg); }
+.home .ptile .ic { color: var(--fg); }
+.home .ptile .sq, .home .ptile .sq rect { fill: #17181B; }
+.home .ptile:hover .sq, .home .ptile:hover .sq rect { fill: var(--blue); }
+.home .ptile:hover, .home .ptile:hover p { color: var(--fg); }
+.home .ptile.dark { background: var(--blue); border-color: var(--blue); }
+.home .ptile.dark::before { background: #111113; }
+
+/* 4. Work: a flat two-up case grid, photos never squashed */
+.home .work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 6px;
+  padding: 0 var(--pad);
+}
+.home .case {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: var(--card);
+}
+.home .case img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform .8s var(--ease);
+}
+.home .case:hover img { transform: scale(1.03); }
+.home .case::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  background: linear-gradient(to top, rgba(8,8,10,.86), rgba(8,8,10,0));
+  pointer-events: none;
+}
+.home .case h3 {
+  position: absolute;
+  z-index: 1;
+  left: 22px;
+  right: 22px;
+  bottom: 14px;
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 52px);
+  line-height: .92;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, .5);
+}
+
+/* 5. Studio: bordered panel, icon tiles like the original */
+.home .studio {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(14px, 1.8vw, 26px);
+  background: #0C0C0E;
+}
+.home .tile {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  min-height: 0;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--fg);
+}
+.home .tile:hover { transform: translateY(-2px); border-color: rgba(242,242,238,.28); }
+.home .tile-ic {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #FFFFFF;
+}
+.home .tile-ic svg { width: 22px; height: 22px; }
+.home .tile h4 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.home .tile p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.home .tile-hi {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #111113;
+}
+.home .tile-hi h4 { color: #111113; }
+.home .tile-hi p { color: rgba(17,17,19,.78); }
+.home .tile-ar { font-size: 20px; line-height: 1; color: #111113; }
+
+@media (max-width: 900px) {
+  .home .work-grid { grid-template-columns: 1fr; gap: 10px; }
+  .home .case h3 { font-size: 28px; left: 16px; bottom: 12px; }
+}

@@ -211,3 +211,28 @@ interactions: contact form (3 validation errors on empty submit → success,
 4 websites), lightbox (opens with 7 images, closes, scroll unlocked), builder
 from a service sub-page (5 bases, 7 add-ons, $5,050 total), and the mobile nav
 drawer at 390 px. Screenshots for every page are in `checks/pages/`.
+
+## Website copy v2 (tag `v1.2.0`)
+
+Every page now runs the client's 2026 copy deck ("Forge Design Studio Website
+Copy.docx"): new SEO titles and descriptions, service/package names, FAQs on the
+logo, website and monthly-plan pages, portfolio captions, form labels and
+validation messages, and the package builder's estimate wording.
+
+- Package names: Logo Essentials NZ$450 · Logo Concepts NZ$900 · Business
+  Branding Bundle NZ$1,800 · One-Page Website NZ$2,500 · Business Website
+  NZ$4,500 · Online Store NZ$6,000 · plans Essentials/Growth/Pro at NZ$149/249/599
+  per month with a NZ$900 setup fee.
+- The reviews carousel, the hero rating/years stats and the review quotes are
+  deliberately unchanged — the client asked for them to be left alone even
+  though the new copy omits them.
+- Builder internals are now NZD (`en-NZ`, `NZD`) and speak in estimates rather
+  than orders; `js/builder.js` keeps its original package ids so saved quotes
+  and `data-package` hooks still resolve.
+
+Revert to the pre-copy build:
+
+```bash
+git checkout v1.1.0 -- . && git clean -fd css js assets/img
+git commit -m "Restore v1.1.0" && git push
+```

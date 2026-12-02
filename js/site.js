@@ -37,7 +37,9 @@ function closeSubs(except) {
   subItems.forEach(item => {
     if (item === except) return;
     item.classList.remove('open');
-    item.querySelector('.sub-toggle')?.setAttribute('aria-expanded', 'false');
+    const btn = item.querySelector('.sub-toggle');
+    btn?.setAttribute('aria-expanded', 'false');
+    btn?.setAttribute('aria-label', 'Show services');
   });
 }
 subItems.forEach(item => {
@@ -49,6 +51,7 @@ subItems.forEach(item => {
     closeSubs(item);
     item.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Hide services' : 'Show services');
   });
   item.querySelectorAll('.nav-sub a').forEach(a => a.addEventListener('click', () => closeSubs()));
 });
@@ -151,10 +154,10 @@ if (form) {
   form.addEventListener('submit', e => {
     e.preventDefault();
     let firstBad = null;
-    if (!fields.name.value.trim()) { setError(fields.name, 'Please tell us your name.'); firstBad ||= fields.name; }
-    if (!fields.email.value.trim()) { setError(fields.email, 'We need an email to reply to.'); firstBad ||= fields.email; }
-    else if (!emailOk(fields.email.value.trim())) { setError(fields.email, 'That email does not look right.'); firstBad ||= fields.email; }
-    if (!fields.message.value.trim()) { setError(fields.message, 'Add a sentence about the project.'); firstBad ||= fields.message; }
+    if (!fields.name.value.trim()) { setError(fields.name, 'Enter your name.'); firstBad ||= fields.name; }
+    if (!fields.email.value.trim()) { setError(fields.email, 'Enter an email address so we can reply.'); firstBad ||= fields.email; }
+    else if (!emailOk(fields.email.value.trim())) { setError(fields.email, 'Check that your email address is complete.'); firstBad ||= fields.email; }
+    if (!fields.message.value.trim()) { setError(fields.message, 'Add a short description of your project.'); firstBad ||= fields.message; }
     if (firstBad) { firstBad.focus(); return; }
 
     const entry = {
@@ -174,8 +177,7 @@ if (form) {
     } catch {}
 
     const note = success.querySelector('.success-body');
-    note.innerHTML = `Thanks ${entry.name.split(' ')[0]} — we have your message.<br>
-      <b>${entry.ref}</b> · this demo copy is saved on your machine only. Nothing was emailed.`;
+    note.innerHTML = `Your enquiry draft was saved in this browser. Reference <b>${entry.ref}</b>. Please email the studio to send it.`;
     form.hidden = true;
     success.hidden = false;
     success.querySelector('button')?.focus();
@@ -201,17 +203,15 @@ if (loginForm) {
     const passField = pass.closest('.field');
     let ok = true;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) {
-      emailField.classList.add('invalid'); emailField.querySelector('.err').textContent = 'Enter the email on your account.'; ok = false;
+      emailField.classList.add('invalid'); emailField.querySelector('.err').textContent = 'Enter a valid email address.'; ok = false;
     } else { emailField.classList.remove('invalid'); emailField.querySelector('.err').textContent = ''; }
     if (pass.value.length < 6) {
-      passField.classList.add('invalid'); passField.querySelector('.err').textContent = 'Passwords are at least 6 characters.'; ok = false;
+      passField.classList.add('invalid'); passField.querySelector('.err').textContent = 'Enter at least six characters to check the preview.'; ok = false;
     } else { passField.classList.remove('invalid'); passField.querySelector('.err').textContent = ''; }
     if (!ok) return;
 
     note.hidden = false;
-    note.innerHTML = `There is no account system in this rebuild, so nothing was checked or sent.
-      In the real studio, client logins live at <b>forgedesign.studio/login</b> — or email
-      <a href="mailto:Hello@forgedesign.studio">Hello@forgedesign.studio</a> and Steve will sort access.`;
+    note.innerHTML = `The form preview is complete. For account access, please email the studio.`;
     note.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 }

@@ -15,7 +15,7 @@ def tier(name, price, per, feats, choose, badge=None, hi=False):
     return f'''      <article class="{cls}">
         {b}
         <h3>{name}</h3>
-        <p class="tier-price">${price}{per_html}</p>
+        <p class="tier-price">{price}{per_html}</p>
         <ul class="tier-feats">{li}</ul>
         <a class="btn {'btn-dark' if hi else 'btn-line'} tier-btn" href="../build.html" data-builder="{choose}">{choose_label(choose)}</a>
       </article>'''
@@ -31,7 +31,7 @@ def tier2(name, price, per, feats, label, base, badge=None, hi=False):
     return f'''      <article class="{cls}">
         {b}
         <h3>{name}</h3>
-        <p class="tier-price">${price}{per_html}</p>
+        <p class="tier-price">{price}{per_html}</p>
         <ul class="tier-feats">{li}</ul>
         <a class="btn {'btn-dark' if hi else 'btn-line'} tier-btn" href="../build.html" data-builder="{base}">{label}</a>
       </article>'''
@@ -59,6 +59,20 @@ def values(items):
     return "".join(f'<div class="value"><span class="num">{i+1:02d}</span><h3>{t}</h3>'
                    f'<p>{p}</p></div>' for i, (t, p) in enumerate(items))
 
+def closing(heading, sub, buttons):
+    """Closing band in the site's existing cta-band markup, with page-specific buttons."""
+    btns = "".join(f'<a class="btn {cls}" href="{href}"{attrs}>{label}</a>'
+                   for label, cls, href, attrs in buttons)
+    return f'''<section class="cta-band">
+  <div class="wrap inner">
+    <div>
+      <h2>{heading}</h2>
+      <p class="sub">{sub}</p>
+    </div>
+    <div class="ctas">{btns}</div>
+  </div>
+</section>'''
+
 def gallery(prefixes, alt):
     """Pick a real file per project: the -hero shot if one exists, else the first."""
     base = os.path.join(ROOT, "assets", "img")
@@ -76,56 +90,64 @@ def gallery(prefixes, alt):
 LOGO = f'''<section class="page-hero">
   <div class="wrap">
     {G.crumbs("../", ("Home", "index.html"), ("Services", "services.html"), ("Logo design", None))}
-    <h1 class="h1">Logo design</h1>
-    <p class="sub">Logos are our bread and butter. You deal with a real local designer who tailors every concept to your business. No templates, no off-the-shelf thinking.</p>
-    <div class="price-line"><span>From only</span> $450</div>
-    <p class="sub">You wouldn't service your own car or build your own house. Your logo is the face of your business. Trust it to a professional.</p>
-    <div class="ctas"><a class="btn btn-blue" href="../build.html" data-open-builder>Get started <span aria-hidden="true">↗</span></a></div>
+    <h1 class="h1">Custom logo design for NZ businesses</h1>
+    <p class="sub">A logo might first be seen on a Google listing, a product label or a van driving past. It needs to be easy to recognise in any of those places. We design logos for trades, shops, service businesses and entrepreneurs across New Zealand, starting with where and how you'll use yours.</p>
+    <div class="price-line"><span>From</span> NZ$450</div>
+    <div class="ctas">
+      <a class="btn btn-blue" href="../build.html" data-open-builder>Compare logo packages <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-line" href="../contact.html">Ask about logo design</a>
+    </div>
   </div>
 </section>
 
 <section class="sec wrap">
   <div class="section-head reveal">
     <p class="eyebrow dark"><i></i>Logo packages</p>
-    <h2 class="h2">Pick your <em>package.</em></h2>
-    <p class="sub">Every package is drawn from scratch by Steve. No templates, no AI shortcuts, and you own it outright.</p>
+    <h2 class="h2">Compare logo design packages</h2>
+    <p class="sub">Every package is drawn from scratch. No templates, no off-the-shelf thinking, and you own the finished design outright.</p>
   </div>
   <div class="tier-grid">
-{tier2("One Shot", "450", "", ["One professional concept", "1 round of changes", "Complete artwork file suite", "Full ownership"], "Choose One Shot", "one-shot")}
-{tier2("Logo Pack", "900", "", ["3 professional, varied concepts", "3 rounds of changes", "Complete artwork file suite", "Full ownership"], "Choose Logo Pack", "logo-pack", badge="Most popular", hi=True)}
-{tier2("Business Bundle", "1,800", "", ["Everything in Logo Pack", "Business card and letterhead", "Print and deliver 500 cards", "Email signature"], "Choose Business Bundle", "business-bundle")}
+{tier2("Logo Essentials", "NZ$450", "", ["One custom logo concept", "One feedback round", "Final artwork for print and digital use"], "Choose Logo Essentials", "one-shot")}
+{tier2("Logo Concepts", "NZ$900", "", ["Three initial logo concepts", "Three feedback rounds", "Final artwork for print and digital use"], "Choose Logo Concepts", "logo-pack", hi=True)}
+{tier2("Business Branding Bundle", "NZ$1,800", "", ["Everything in Logo Concepts", "Business card design", "500 printed cards", "Letterhead", "Email signature"], "Choose Business Branding Bundle", "business-bundle")}
   </div>
   <p class="after-note">Need cards, signage or apparel too? Add them in the <a href="../build.html" data-open-builder>package builder</a>. See our <a href="../contact.html">terms and pricing</a>.</p>
 </section>
 
 <section class="sec dark-sec">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow"><i></i>Add-ons</p><h2 class="h2">Add the <em>extras.</em></h2></div>
-    <div class="addons">
-{addons([("Business cards", "Design, print 500 and deliver", "$400"),
-         ("Vehicle signage design", "Wraps, decals and signwriting artwork", "$800"),
-         ("Apparel design", "Shirts, hi-vis, caps and uniforms", "$400"),
-         ("cPanel web hosting", "Per year", "$300 /yr"),
-         ("Domain name", "Per year", "$50 /yr"),
-         ("Email accounts", "Per year", "$150 /yr")])}
+    <div class="section-head">
+      <p class="eyebrow"><i></i>Add-ons</p>
+      <h2 class="h2">Add the pieces you'll use from day one</h2>
+      <p class="sub">If you need printed cards, ute signage or branded workwear, plan those alongside the logo. Seeing the design in context early helps you choose a version that works in all the right places.</p>
     </div>
+    <div class="addons">
+{addons([("Business cards", "Design, printing and delivery of 500 cards.", "NZ$400"),
+         ("Vehicle signage artwork", "Artwork for decals, wraps or signwriting.", "NZ$800"),
+         ("Workwear artwork", "Design for uniforms, hi-vis, shirts or caps.", "NZ$400"),
+         ("Website hosting", "Annual website hosting.", "NZ$300 per year"),
+         ("Domain name", "Annual domain registration.", "NZ$50 per year"),
+         ("Business email", "Email on your own domain.", "NZ$150 per year")])}
+    </div>
+    <p class="after-note"><a href="../build.html" data-open-builder>Estimate your logo and add-ons →</a></p>
   </div>
 </section>
 
 <section class="sec wrap">
   <div class="split">
     <div>
-      <p class="eyebrow dark"><i></i>What you get</p>
-      <h2 class="h2">Everything you <em>need.</em></h2>
-      <ul class="checklist">{checklist(["Custom concepts designed from scratch", "Rounds of revisions to get it right", "Colour, mono and reversed versions", "Print and web ready file pack", "Full ownership once paid", "Matching stationery if you want it"])}</ul>
+      <p class="eyebrow dark"><i></i>Logo files</p>
+      <h2 class="h2">Logo files ready for print and digital use</h2>
+      <p class="sub">Your final artwork includes versions for colour, single-colour and light or dark backgrounds. Use the print artwork for jobs such as signage and stationery, and the digital files for your website, social profiles and smaller on-screen placements.</p>
+      <ul class="checklist">{checklist(["Colour versions", "Single-colour versions", "Versions for light and dark backgrounds", "Print artwork for signage and stationery", "Digital files for your website and social profiles"])}</ul>
     </div>
     <div>
-      <p class="eyebrow dark"><i></i>The process</p>
+      <p class="eyebrow dark"><i></i>How we design your logo</p>
       <div class="process process-2">
-{process([("Brief", "We talk through your business, your customers and what you want your brand to say."),
-          ("Concepts", "Custom concepts designed from scratch. No templates, no off-the-shelf thinking."),
-          ("Refine", "We refine it together until it is right. Most projects are nailed within three rounds."),
-          ("Launch", "You get every file you need, and it is 100% yours once paid for.")])}
+{process([("Understand the business", "We discuss your name, what you offer, who you want to reach and where the logo will appear."),
+          ("Present the concepts", "We show the design directions included in your package and explain the thinking behind each one."),
+          ("Refine the direction", "Use your feedback rounds to refine the agreed concept."),
+          ("Prepare the artwork", "Receive the final files for the print and digital uses agreed in your brief.")])}
       </div>
     </div>
   </div>
@@ -133,10 +155,10 @@ LOGO = f'''<section class="page-hero">
 
 <section class="sec wrap" style="padding-top:0">
   <div class="head row">
-    <div><p class="eyebrow dark"><i></i>Recent logos</p><h2 class="h2">Marks we've <em>drawn.</em></h2></div>
+    <div><p class="eyebrow dark"><i></i>Recent logos</p><h2 class="h2">Logo design examples</h2></div>
     <a class="all-link" href="../work.html">All work →</a>
   </div>
-  <p class="sub" style="margin-bottom:20px">A few of the marks we've drawn for New Zealand businesses. Tap any logo to view it larger.</p>
+  <p class="sub" style="margin-bottom:20px">Browse the gallery to see how different logo styles work at small sizes, in a single colour and across business materials. Select an example to view it in more detail.</p>
   <div class="gal">{gallery(["stones","tt","lp","fwm","cb","gs"], "Logo and brand work by Forge Design Studio")}</div>
 </section>
 
@@ -153,46 +175,52 @@ LOGO = f'''<section class="page-hero">
 </section>
 
 <section class="sec wrap">
-  <div class="section-head"><p class="eyebrow dark"><i></i>Good questions</p><h2 class="h2">Asked <em>often.</em></h2></div>
+  <div class="section-head"><p class="eyebrow dark"><i></i>Good questions</p><h2 class="h2">Logo design FAQs</h2></div>
   <div class="faq">
-{faq([("What if I don't like any of the concepts?", "It rarely happens, but if nothing jumps out we go straight back to the drawing board, free of charge."),
-      ("How many revisions do I get?", "Most packages include rounds of revisions. We usually nail it within three rounds, and we will always tell you about any costs before they happen."),
-      ("Who owns the logo?", "It is 100% yours once paid for. We supply every file you need and keep a copy on hand in case you ever lose them.")])}
+{faq([("Can you refresh my existing logo?", "Yes. Share your current artwork and tell us what still feels right and where it's causing problems. We'll discuss whether a refresh or a new design makes more sense."),
+      ("How many revisions are included?", "Logo Essentials includes one feedback round. Logo Concepts and the Business Branding Bundle include three. If you need further work, we'll discuss the scope and cost with you first."),
+      ("What if the first concepts don't feel right?", "Tell us what's missing or where the direction feels off. We'll revisit the brief with you and agree on how to use the feedback rounds in your package."),
+      ("What files will I receive?", "You'll receive a print-ready artwork set and digital logo versions. Let us know if your printer, signwriter or embroidery supplier has specific file requirements."),
+      ("Who can use the final artwork?", "The project agreement sets out what transfers at handover. If your design uses licensed elements, we'll explain any conditions that apply.")])}
   </div>
 </section>
 
-{G.cta_band("../")}'''
+{closing("Let's design your business logo", "Tell us where customers will see it first and what it needs to communicate.",
+         [("Discuss your logo", "btn-lime", "../contact.html", ""),
+          ("Compare logo packages", "btn-line", "../build.html", " data-open-builder")])}'''
 
 # ---------------------------------------------------------------- branding
 BRANDING = f'''<section class="page-hero">
   <div class="wrap">
     {G.crumbs("../", ("Home", "index.html"), ("Services", "services.html"), ("Branding", None))}
-    <h1 class="h1">Branding</h1>
-    <p class="sub">A logo is the start. A brand is everything that follows: colours, type, stationery, uniforms, signage and the rules that keep it all consistent.</p>
-    <div class="price-line"><span>From</span> $1,800</div>
-    <p class="sub">Bold, dynamic design sets the tone for a brand that kicks goals. We build the full kit so every touchpoint looks like it belongs.</p>
-    <div class="ctas"><a class="btn btn-blue" href="../build.html" data-builder="business-bundle">Start with the bundle <span aria-hidden="true">↗</span></a></div>
+    <h1 class="h1">Brand identity design for New Zealand businesses</h1>
+    <p class="sub">Customers might see your name on a vehicle, visit your website later and then receive an email from you. A clear visual identity helps them recognise the same business each time. We bring those pieces together with design choices you can use consistently as your business grows.</p>
+    <div class="price-line"><span>From</span> NZ$1,800</div>
+    <div class="ctas">
+      <a class="btn btn-blue" href="../contact.html">Discuss your brand</a>
+      <a class="btn btn-line" href="../build.html" data-builder="business-bundle">View the branding bundle</a>
+    </div>
   </div>
 </section>
 
 <section class="sec wrap">
   <div class="section-head reveal">
-    <p class="eyebrow dark"><i></i>Brand it properly</p>
-    <h2 class="h2">Brand it <em>properly.</em></h2>
-    <p class="sub">The Business Bundle gets you a logo plus everything you need to look the part from day one. Then add the extras your business needs.</p>
+    <p class="eyebrow dark"><i></i>Start here</p>
+    <h2 class="h2">Start with the materials you need to trade</h2>
+    <p class="sub">The Business Branding Bundle brings together a custom logo and the essentials for quoting jobs, meeting customers and following up. It's a practical starting point for a new business or an established team ready to update its look.</p>
   </div>
   <div class="split wide-left">
     <div class="tier-grid one">
-{tier2("Business Bundle", "1,800", "", ["Everything in Logo Pack", "Business card and letterhead", "Print and deliver 500 cards", "Email signature"], "Choose Business Bundle", "business-bundle", badge="Most popular", hi=True)}
+{tier2("Business Branding Bundle", "NZ$1,800", "", ["Three initial logo concepts", "Three feedback rounds", "Final logo artwork", "Business card design", "500 printed cards", "Letterhead", "Email signature"], "Estimate my branding package", "business-bundle", hi=True)}
     </div>
     <div>
-      <p class="eyebrow dark"><i></i>Add-ons</p>
+      <p class="eyebrow dark"><i></i>Featured add-ons</p>
       <p class="sub" style="margin-bottom:14px">Add any of these to your bundle when you price it up.</p>
       <div class="addons compact">
-{addons([("Business cards", "Design, print 500 and deliver", "$400"),
-         ("Vehicle signage design", "Wraps, decals and signwriting artwork", "$800"),
-         ("Apparel design", "Shirts, hi-vis, caps and uniforms", "$400"),
-         ("Email accounts", "Addresses on your own domain", "$150 /yr")])}
+{addons([("Business cards", "Design, printing and delivery of 500 cards.", "NZ$400"),
+         ("Vehicle signage artwork", "Artwork for decals, wraps or signwriting.", "NZ$800"),
+         ("Workwear artwork", "Design for uniforms, hi-vis, shirts or caps.", "NZ$400"),
+         ("Business email", "Email on your own domain.", "NZ$150 per year")])}
       </div>
       <a class="btn btn-blue" style="margin-top:18px" href="../build.html" data-open-builder>Build my bundle <span aria-hidden="true">↗</span></a>
       <p class="after-note">See our <a href="../contact.html">terms and pricing</a>.</p>
@@ -202,31 +230,32 @@ BRANDING = f'''<section class="page-hero">
 
 <section class="sec dark-sec">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow"><i></i>Beyond the logo</p><h2 class="h2">Your brand, <em>everywhere it lives.</em></h2></div>
+    <div class="section-head"><p class="eyebrow"><i></i>Beyond the logo</p><h2 class="h2">Extend the identity where customers see it</h2></div>
     <div class="values">
-{values([("Marketing &amp; Design", "Good-looking stuff that actually gets noticed. Whether you're launching something new, running a promotion or just need your everyday marketing to stop looking a little ordinary, we can help. Social graphics, digital advertising, flyers, brochures, posters and campaign material, all designed around your brand."),
-         ("Print Design", "Because print isn't dead. Bad print is. We design print collateral that feels considered, tactile and completely connected to the rest of your brand, then make sure everything is print-ready and correct."),
-         ("Signage &amp; Vehicle Wraps", "Take your brand out into the world. Your shopfront, building, work vehicles and fleet are some of the biggest branding opportunities you've got. From clean shopfront signage to fully branded vans, utes, trucks and trailers."),
-         ("Apparel &amp; Workwear", "Make the crew look the part. Shirts, hi-vis, caps, jumpers and uniforms carrying your mark, designed to survive a real workday and still look sharp."),
-         ("Stationery &amp; Business Essentials", "The everyday pieces that make a business feel established: business cards, letterhead, with compliments slips, folders, email signatures and templates anyone on the team can use."),
-         ("Digital &amp; Hosting", "Domain names, email on your own domain, hosting and the small technical things that hold a brand together online, set up properly and explained in plain English.")])}
+{values([("Marketing design", "Create social graphics, ads, flyers or brochures that look like they belong to the same business."),
+         ("Print design", "Prepare artwork for items such as brochures, folders, product inserts and promotional materials."),
+         ("Shopfront and vehicle signage", "Plan designs that read clearly on a window, ute, van or trailer."),
+         ("Workwear and apparel", "Adapt your logo for the size and placement needed on uniforms, hi-vis, caps and shirts."),
+         ("Business stationery", "Carry the same visual identity through business cards, letterhead and email signatures."),
+         ("Website and business email", "Take your new look online with a website and an email address on your own domain.")])}
     </div>
   </div>
 </section>
 
-{G.cta_band("../")}'''
+{closing("Ready to update how your business looks?", "Show us what you're using now and tell us where it needs to work better. We'll help you identify which brand materials to tackle first.",
+         [("Talk about your brand", "btn-lime", "../contact.html", ""),
+          ("Estimate your project cost", "btn-line", "../build.html", " data-open-builder")])}'''
 
 # ---------------------------------------------------------------- websites
 WEBSITES = f'''<section class="page-hero">
   <div class="wrap">
     {G.crumbs("../", ("Home", "index.html"), ("Services", "services.html"), ("Websites", None))}
-    <h1 class="h1">Websites</h1>
-    <p class="sub">Your most important business asset. Custom-designed, mobile-first websites built to be found on Google and turn visitors into enquiries.</p>
-    <div class="price-line"><span>From</span> $2,500</div>
-    <p class="sub">Buy it outright, or put it on a subscription and let us host it, secure it and keep it growing with fresh SEO content every month.</p>
+    <h1 class="h1">Custom website design for NZ small businesses</h1>
+    <p class="sub">Make it easy for customers to decide whether you're the right business to call, visit or buy from. We design websites around the questions people bring with them, from the areas you cover and the jobs you take on to what they need to know before placing an order.</p>
+    <div class="price-line"><span>From</span> NZ$2,500</div>
     <div class="ctas">
-      <a class="btn btn-blue" href="../build.html" data-open-builder>Get started <span aria-hidden="true">↗</span></a>
-      <a class="btn btn-line" href="../work.html">View sites</a>
+      <a class="btn btn-blue" href="../build.html" data-open-builder>Compare website packages <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-line" href="../contact.html">Discuss your website</a>
     </div>
   </div>
 </section>
@@ -234,10 +263,10 @@ WEBSITES = f'''<section class="page-hero">
 <section class="sec wrap">
   <div class="split wide-left">
     <div>
-      <p class="eyebrow dark"><i></i>Not a template</p>
-      <h2 class="h2">Professionally designed <em>perfection.</em></h2>
-      <p class="sub">A Forge Design Studio website isn't just any old off-the-shelf template. Each one is professionally designed to help you grow.</p>
-      <p class="sub">We don't offer the cheapest pop-up jobs around town. We design for exactly what you need, and what your target audience is looking for.</p>
+      <p class="eyebrow dark"><i></i>Plan the pages</p>
+      <h2 class="h2">Give each page a job to do</h2>
+      <p class="sub">A one-page site can be enough if you offer a focused service. If you handle several types of work, dedicated pages give you room to explain each one and make it easier for visitors to find the right information.</p>
+      <p class="sub">We'll plan the site around what people need to know and what you want them to do next.</p>
     </div>
     <figure><img src="../assets/img/gs-coast.jpg" alt="Website design by Forge Design Studio"></figure>
   </div>
@@ -245,52 +274,53 @@ WEBSITES = f'''<section class="page-hero">
 
 <section class="sec wrap" style="padding-top:0">
   <div class="section-head">
-    <p class="eyebrow dark"><i></i>Buy it outright</p>
-    <h2 class="h2">Own it <em>from day one.</em></h2>
+    <p class="eyebrow dark"><i></i>One-off websites</p>
+    <h2 class="h2">Compare one-off website packages</h2>
     <p class="sub">A custom website you own outright. We design it, build it and hand you the keys.</p>
   </div>
   <div class="tier-grid">
-{tier2("Super Single", "2,500", "", ["Full custom design and build", "Great for business start-ups", "One flowing page design", "Professional images and content", "WordPress dashboard", "Mobile responsive"], "Choose Super Single", "super-single")}
-{tier2("Mega Multi", "4,500", "", ["Full custom design and build", "Up to 10 professional pages", "Professional images and content", "WordPress dashboard", "SEO and Google Analytics", "Mobile responsive"], "Choose Mega Multi", "mega-multi", badge="Most popular", hi=True)}
-{tier2("eComm Monsta", "6,000", "", ["Full custom design and build", "Up to 15 professional pages", "eCommerce framework and checkout", "WordPress dashboard", "SEO and Google Analytics", "Mobile responsive"], "Choose eComm Monsta", "ecomm-monsta")}
+{tier2("One-Page Website", "NZ$2,500", "", ["Custom single-page WordPress site", "Mobile-friendly layout", "Written content and imagery"], "Choose One-Page Website", "super-single")}
+{tier2("Business Website", "NZ$4,500", "", ["Custom WordPress site, up to 10 pages", "Written content and imagery", "SEO foundations", "Google Analytics setup"], "Choose Business Website", "mega-multi", hi=True)}
+{tier2("Online Store", "NZ$6,000", "", ["Custom WordPress ecommerce website", "Up to 15 pages", "Product catalogue and checkout", "SEO foundations", "Google Analytics setup"], "Choose Online Store", "ecomm-monsta")}
   </div>
-  <p class="after-note">Hosting from $300 a year, or put it on a plan below and hosting is included. See our <a href="../contact.html">terms and pricing</a>.</p>
+  <p class="after-note">Separate hosting starts at NZ$300 per year. Hosting is included with our monthly website plans. See our <a href="../contact.html">terms and pricing</a>.</p>
 </section>
 
 <section class="sec dark-sec" id="plans">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow"><i></i>Website plans</p><h2 class="h2">Your web empire, <em>one monthly fee.</em></h2>
-      <p class="sub">A custom-designed site for a small upfront cost. Then one monthly fee covers hosting, security, fresh SEO articles and a real person to call.</p></div>
+    <div class="section-head"><p class="eyebrow"><i></i>Website plans</p><h2 class="h2">Prefer a monthly website plan?</h2>
+      <p class="sub">Choose Essentials for one page, Growth for five pages or Pro for ten. All plans include hosting and a set number of updates. Compare the plans for pricing, the minimum term and what's included at each level.</p></div>
     <div class="plans three">
-      <article class="plan"><h3>Essentials</h3><p class="plan-price">$149<span>/mo</span></p>
-        <ul><li>Single page design and build</li><li>Tailored written content</li><li>Custom stock photography</li><li>3 blog articles at launch, then 1 a month</li><li>Website stats dashboard</li><li>Domain name, hosting and SSL</li><li>Security and backups</li><li>1 update a month</li><li>Email support</li></ul>
+      <article class="plan"><h3>Essentials</h3><p class="plan-price">NZ$149<span>/mo</span></p>
+        <ul><li>A one-page website with written content and stock imagery</li><li>Three articles at launch, then one article and one website update per month</li><li>Email support</li></ul>
         <a class="btn btn-line plan-btn" href="../build.html" data-builder="essentials">Choose Essentials</a></article>
-      <article class="plan plan-hi"><span class="pkg-badge">Most popular</span><h3>Growth</h3><p class="plan-price">$249<span>/mo</span></p>
-        <ul><li>Custom 5 page design and build</li><li>Tailored written content</li><li>Custom stock photography</li><li>5 blog articles at launch, then 2 a month</li><li>Website stats dashboard</li><li>Domain name, hosting and SSL</li><li>Security and backups</li><li>3 updates a month</li><li>Email support</li><li>5% off all Forge Design Studio design</li></ul>
+      <article class="plan plan-hi"><span class="pkg-badge">Most popular</span><h3>Growth</h3><p class="plan-price">NZ$249<span>/mo</span></p>
+        <ul><li>A five-page website with written content and stock imagery</li><li>Five articles at launch, then two articles and three website updates per month</li><li>Email support and 5% off design work</li></ul>
         <a class="btn btn-dark plan-btn" href="../build.html" data-builder="growth">Choose Growth</a></article>
-      <article class="plan"><h3>Pro</h3><p class="plan-price">$599<span>/mo</span></p>
-        <ul><li>Custom 10 page design and build</li><li>Tailored written content</li><li>Custom stock photography</li><li>Website stats dashboard</li><li>A new page every quarter</li><li>Domain name, hosting and SSL</li><li>Security and backups</li><li>5 updates a month</li><li>Priority phone support</li><li>10% off all Forge Design Studio design</li></ul>
+      <article class="plan"><h3>Pro</h3><p class="plan-price">NZ$599<span>/mo</span></p>
+        <ul><li>A ten-page website with written content and stock imagery</li><li>A new page every quarter and five website updates per month</li><li>Priority phone support and 10% off design work</li></ul>
         <a class="btn btn-line plan-btn" href="../build.html" data-builder="pro">Choose Pro</a></article>
     </div>
+    <div class="ctas" style="margin-top:24px"><a class="btn btn-line" href="website-plans.html">Compare monthly website plans</a></div>
     <p class="after-note">All plans are a 12-month minimum term. After that, cancel any time from your client dashboard. <a href="../contact.html">See the terms.</a></p>
-    <p class="after-note">At sign-up you pay the $900 setup fee plus your first month.</p>
+    <p class="after-note">At sign-up you pay the NZ$900 setup fee plus your first month.</p>
   </div>
 </section>
 
 <section class="sec wrap">
   <div class="split">
     <div>
-      <p class="eyebrow dark"><i></i>What you get</p>
-      <h2 class="h2">Built to be <em>found.</em></h2>
-      <ul class="checklist">{checklist(["Custom design, no templates", "Mobile-first build", "SEO foundations", "Contact forms and Google Maps", "Hosting, domains and email", "Online stores available"])}</ul>
+      <p class="eyebrow dark"><i></i>What goes into it</p>
+      <h2 class="h2">What goes into your website</h2>
+      <ul class="checklist">{checklist(["Mobile-friendly design — Give customers a clear route to your services and contact details on a phone.", "Clear navigation — Organise pages around the information people are looking for.", "SEO foundations — Give each key page a clear topic, a descriptive title and headings that reflect its content.", "Contact and location details — Help visitors enquire, call or find you with the appropriate links, forms or maps.", "Editing access — Update everyday content such as service descriptions, photos and opening hours where supported by your build.", "Domain and hosting options — Discuss what you already have and what needs to be set up before launch."])}</ul>
     </div>
     <div>
-      <p class="eyebrow dark"><i></i>The process</p>
+      <p class="eyebrow dark"><i></i>From the brief to launch</p>
       <div class="process process-2">
-{process([("Brief", "We talk through your business, your customers and what you want your brand to say."),
-          ("Concepts", "Custom concepts designed from scratch. No templates, no off-the-shelf thinking."),
-          ("Refine", "We refine it together until it is right. Most projects are nailed within three rounds."),
-          ("Launch", "You get every file you need, and it is 100% yours once paid for.")])}
+{process([("Plan the site", "Agree on your audience, page list and primary action, such as requesting a quote or placing an order."),
+          ("Design the pages", "Review the layout and see how the site presents your business on desktop and mobile."),
+          ("Build and review", "Add the agreed content and check how the pages, forms or checkout work together."),
+          ("Prepare for launch", "Confirm your domain, hosting, access and handover details.")])}
       </div>
     </div>
   </div>
@@ -298,10 +328,10 @@ WEBSITES = f'''<section class="page-hero">
 
 <section class="sec wrap" style="padding-top:0">
   <div class="head row">
-    <div><p class="eyebrow dark"><i></i>Recent websites</p><h2 class="h2">Sites we've <em>built.</em></h2></div>
+    <div><p class="eyebrow dark"><i></i>Recent websites</p><h2 class="h2">Website design examples</h2></div>
     <a class="all-link" href="../work.html">All work →</a>
   </div>
-  <p class="sub" style="margin-bottom:20px">Custom sites we've designed and built for New Zealand businesses. Tap any site to view it larger.</p>
+  <p class="sub" style="margin-bottom:20px">Browse examples of service websites, business sites and online shop layouts. Select an example to view it in more detail.</p>
   <div class="gal">{gallery(["gs","lp","cb","fwm","geeup","ig"], "Website built by Forge Design Studio")}</div>
   <div class="tagrow"><span>WordPress</span><span>Google</span><span>PayPal</span><span>Mailchimp</span><span>WooCommerce</span><span>Facebook</span><span>Shopify</span><span>Instagram</span><span>Stripe</span><span>OpenAI</span><span>Claude</span><span>Android</span><span>Apple</span><span>Adobe</span></div>
 </section>
@@ -319,70 +349,78 @@ WEBSITES = f'''<section class="page-hero">
 </section>
 
 <section class="sec wrap">
-  <div class="section-head"><p class="eyebrow dark"><i></i>Good questions</p><h2 class="h2">Asked <em>often.</em></h2></div>
+  <div class="section-head"><p class="eyebrow dark"><i></i>Good questions</p><h2 class="h2">Website design FAQs</h2></div>
   <div class="faq">
-{faq([("Should I buy outright or subscribe?", "Buy outright if you want to own and manage it yourself. Subscribe for a lower upfront cost with hosting, updates and SEO handled for you."),
-      ("Do you handle domains, hosting and email?", "Yes. We take care of domain names, hosting, security and custom email accounts."),
-      ("Can you build an online store?", "Yes. Our eComm Monsta package includes an eCommerce framework and checkout, from small catalogues to thousands of products.")])}
+{faq([("Which website package suits a tradie or service business?", "A one-page site can work if you have one main offer and a clear service area. A larger site gives you room for dedicated service pages, project photos and answers to common customer questions."),
+      ("Should I choose a one-off build or a monthly plan?", "Choose a one-off build if you prefer a separate build cost and want to arrange ongoing support yourself. A monthly plan combines the site build with ongoing hosting and an update allowance."),
+      ("Can I use my existing domain?", "Tell us where your domain is registered and whether you use it for business email. We'll discuss what's needed to connect the new site and keep the services you rely on working."),
+      ("Can you build an online store?", "Yes. We'll discuss your catalogue, payments, shipping and how you plan to manage orders before agreeing on the scope.")])}
   </div>
 </section>
 
-{G.cta_band("../")}'''
+{closing("What should your new website help customers do?", "Tell us about your services, your current website if you have one, and what you'd like visitors to do next.",
+         [("Discuss your website", "btn-lime", "../contact.html", ""),
+          ("Estimate your website cost", "btn-line", "../build.html", " data-open-builder")])}'''
 
 # ---------------------------------------------------------------- website plans
 PLANS = f'''<section class="page-hero">
   <div class="wrap">
     {G.crumbs("../", ("Home", "index.html"), ("Services", "services.html"), ("Website plans", None))}
-    <h1 class="h1">Website plans</h1>
-    <p class="sub">A custom-designed site for a small upfront cost, then one monthly fee that covers hosting, security, fresh SEO articles and a real person to call.</p>
-    <div class="price-line"><span>From</span> $149<span class="per">/mo</span></div>
-    <p class="sub">All plans are a 12-month minimum term. At sign-up you pay the $900 setup fee plus your first month.</p>
+    <h1 class="h1">Monthly website plans for NZ businesses</h1>
+    <p class="sub">Get a custom website with an agreed level of ongoing support. Choose a plan based on how many pages you need, how often your content changes and who you want handling the updates.</p>
+    <div class="price-line"><span>From</span> NZ$149<span class="per">/mo</span></div>
+    <p class="sub">Each plan has a NZ$900 setup fee and a 12-month minimum term. At sign-up, you pay the setup fee and the first month.</p>
     <div class="ctas"><a class="btn btn-blue" href="../build.html" data-builder="essentials">Start my website <span aria-hidden="true">↗</span></a></div>
   </div>
 </section>
 
 <section class="sec wrap">
   <div class="plans three">
-    <article class="plan"><h3>Essentials</h3><p class="plan-price">$149<span>/mo</span></p>
-      <ul><li>Single page design and build</li><li>Tailored written content</li><li>Custom stock photography</li><li>3 blog articles at launch, then 1 a month</li><li>Website stats dashboard</li><li>Domain name, hosting and SSL</li><li>Security and backups</li><li>1 update a month</li><li>Email support</li></ul>
+    <article class="plan"><h3>Essentials</h3><p class="plan-price">NZ$149<span>/mo</span></p>
+      <ul><li>A one-page website with written content and stock imagery</li><li>Three articles at launch, then one article and one website update per month</li><li>Email support</li></ul>
       <a class="btn btn-line plan-btn" href="../build.html" data-builder="essentials">Choose Essentials</a></article>
-    <article class="plan plan-hi"><span class="pkg-badge">Most popular</span><h3>Growth</h3><p class="plan-price">$249<span>/mo</span></p>
-      <ul><li>Custom 5 page design and build</li><li>Tailored written content</li><li>Custom stock photography</li><li>5 blog articles at launch, then 2 a month</li><li>Website stats dashboard</li><li>Domain name, hosting and SSL</li><li>Security and backups</li><li>3 updates a month</li><li>Email support</li><li>5% off all Forge Design Studio design</li></ul>
+    <article class="plan plan-hi"><span class="pkg-badge">Most popular</span><h3>Growth</h3><p class="plan-price">NZ$249<span>/mo</span></p>
+      <ul><li>A five-page website with written content and stock imagery</li><li>Five articles at launch, then two articles and three website updates per month</li><li>Email support and 5% off design work</li></ul>
       <a class="btn btn-dark plan-btn" href="../build.html" data-builder="growth">Choose Growth</a></article>
-    <article class="plan"><h3>Pro</h3><p class="plan-price">$599<span>/mo</span></p>
-      <ul><li>Custom 10 page design and build</li><li>Tailored written content</li><li>Custom stock photography</li><li>Website stats dashboard</li><li>A new page every quarter</li><li>Domain name, hosting and SSL</li><li>Security and backups</li><li>5 updates a month</li><li>Priority phone support</li><li>10% off all Forge Design Studio design</li></ul>
+    <article class="plan"><h3>Pro</h3><p class="plan-price">NZ$599<span>/mo</span></p>
+      <ul><li>A ten-page website with written content and stock imagery</li><li>A new page every quarter and five website updates per month</li><li>Priority phone support and 10% off design work</li></ul>
       <a class="btn btn-line plan-btn" href="../build.html" data-builder="pro">Choose Pro</a></article>
   </div>
+  <p class="after-note"><b>Included in each plan:</b> Domain name, website hosting, SSL, security, backups and access to website statistics.</p>
+  <p class="after-note">All plans are a 12-month minimum term. After that, cancel any time from your client dashboard. <a href="../contact.html">See the terms.</a></p>
 </section>
 
 <section class="sec dark-sec">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow"><i></i>How it works</p><h2 class="h2">Claim your <em>site.</em></h2></div>
+    <div class="section-head"><p class="eyebrow"><i></i>The process</p><h2 class="h2">How the plan works</h2></div>
     <div class="process">
-      <div class="step"><b>STEP 1</b><h4>We design it</h4><p>We design your site before you commit to anything.</p></div>
-      <div class="step"><b>STEP 2</b><h4>You claim it</h4><p>$900 setup plus your first month, then your plan begins.</p></div>
-      <div class="step"><b>STEP 3</b><h4>We grow it</h4><p>We keep it fast, safe and growing with fresh content every month.</p></div>
-      <div class="step"><b>STEP 4</b><h4>You own the design</h4><p>Cancel any time after the 12-month term from your client dashboard.</p></div>
+{process([("Scope the website", "We agree on the pages you need, what content you already have and which plan fits."),
+          ("Start the project", "The setup fee and first month are payable when you sign up."),
+          ("Use your support allowance", "Request content changes within the update allowance listed in your plan."),
+          ("Review the plan after the minimum term", "If your needs change, contact us to discuss your options and any handover requirements.")])}
     </div>
   </div>
 </section>
 
 <section class="sec wrap">
-  <div class="section-head"><p class="eyebrow dark"><i></i>Good questions</p><h2 class="h2">Asked <em>often.</em></h2></div>
+  <div class="section-head"><p class="eyebrow dark"><i></i>Good questions</p><h2 class="h2">Monthly website plan FAQs</h2></div>
   <div class="faq">
-{faq([("What does the monthly fee cover?", "Hosting, domain, SSL, security, backups, updates and the articles listed on your plan. There is no separate hosting bill."),
-      ("Is there a lock-in?", "Plans run on a 12-month minimum term. After that you can cancel any time from your client dashboard."),
-      ("What happens if I cancel?", "You keep the site design you have paid for. Hosting and updates stop at the end of the term.")])}
+{faq([("What's covered in the monthly fee?", "The fee covers hosting, SSL, backups and the support and updates listed for your plan. Compare the plan inclusions to see which content and article allowances apply."),
+      ("Is there a minimum term?", "Yes. The minimum term is 12 months. Ask for the plan terms if you'd like to review billing, cancellation or handover before starting."),
+      ("What happens if I need more updates?", "Send us a list of what you need changed. We'll confirm what fits within your allowance and agree on any additional work with you."),
+      ("What happens to my website if I cancel?", "Hosting and ongoing updates stop when the plan ends. The plan agreement sets out which files or assets can be handed over and how the transfer works.")])}
   </div>
 </section>
 
-{G.cta_band("../")}'''
+{closing("Find the plan that fits your business", "Tell us how many services you need to explain and how often your site is likely to change.",
+         [("Discuss monthly plans", "btn-lime", "../contact.html", ""),
+          ("Estimate setup and monthly costs", "btn-line", "../build.html", " data-open-builder")])}'''
 
 for slug, title, desc, body in [
-    ("services/logo-design.html", "Logo design", "Custom logo design from $450. One Shot $450, Logo Pack $900, Business Bundle $1,800.", LOGO),
-    ("services/branding.html", "Branding", "Branding from $1,800. Business Bundle plus print, signage, apparel and stationery.", BRANDING),
-    ("services/websites.html", "Websites", "Custom websites from $2,500, or website plans from $149 a month.", WEBSITES),
-    ("services/website-plans.html", "Website plans", "Website plans from $149/mo: Essentials, Growth and Pro.", PLANS),
+    ("services/logo-design.html", "Custom Logo Design NZ | Forge Design Studio", "Get a custom logo for your New Zealand business. Compare logo design packages with revisions and artwork for websites, print, signage and workwear.", LOGO),
+    ("services/branding.html", "Brand Identity Design NZ | Forge Design Studio", "Brand identity design for NZ small businesses, tradies and boutiques. Bring your logo, colours, typography, stationery and signage together.", BRANDING),
+    ("services/websites.html", "Custom Website Design NZ | Forge Design Studio", "Custom, mobile-friendly website design for NZ small businesses, tradies and online shops. Compare one-page sites, business websites and ecommerce packages.", WEBSITES),
+    ("services/website-plans.html", "Monthly Website Plans NZ | Forge Design Studio", "Compare monthly website plans for New Zealand businesses, with custom website design, hosting, backups and ongoing updates. Plans from NZ$149 per month.", PLANS),
 ]:
     G.page("../", slug, title, desc, "services.html", body)
 

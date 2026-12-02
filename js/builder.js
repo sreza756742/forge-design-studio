@@ -1,33 +1,34 @@
-/* Package builder — a working local implementation of the "Build your package"
-   flow. Everything happens in the browser: totals, discount, receipt, download.
-   No payment provider, no network, nothing stored beyond localStorage. */
+/* Package builder — a working local implementation of the "Estimate your project
+   cost" flow. Everything happens in the browser: totals, discount, estimate
+   export, download. No payment provider, no network, nothing stored beyond
+   localStorage. */
 
-const AUD = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 });
+const NZD = new Intl.NumberFormat('en-NZ', { style: 'currency', currency: 'NZD', maximumFractionDigits: 0 });
 
 const BASES = [
-  { id: 'one-shot', name: 'One Shot', blurb: 'One professional logo concept, one round of changes.', price: 450, monthly: 0 },
-  { id: 'logo-pack', name: 'Logo Pack', blurb: 'Three varied concepts, three rounds of changes.', price: 900, monthly: 0 },
-  { id: 'business-bundle', name: 'Business Bundle', blurb: 'Logo Pack plus cards, letterhead and email signature.', price: 1800, monthly: 0 },
-  { id: 'super-single', name: 'Super Single', blurb: 'Custom one-page website, owned outright.', price: 2500, monthly: 0 },
-  { id: 'mega-multi', name: 'Mega Multi', blurb: 'Custom website up to ten pages, owned outright.', price: 4500, monthly: 0 },
-  { id: 'ecomm-monsta', name: 'eComm Monsta', blurb: 'Custom eCommerce site up to fifteen pages.', price: 6000, monthly: 0 },
-  { id: 'essentials', name: 'Website plan — Essentials', blurb: '$900 setup, then a single-page site kept fresh.', price: 900, monthly: 149 },
-  { id: 'growth', name: 'Website plan — Growth', blurb: '$900 setup, then a five-page site kept growing.', price: 900, monthly: 249 },
-  { id: 'pro', name: 'Website plan — Pro', blurb: '$900 setup, then a ten-page site with priority support.', price: 900, monthly: 599 }
+  { id: 'one-shot', name: 'Logo Essentials', blurb: 'One custom logo concept, one feedback round, final artwork for print and digital.', price: 450, monthly: 0 },
+  { id: 'logo-pack', name: 'Logo Concepts', blurb: 'Three initial concepts, three feedback rounds, final artwork for print and digital.', price: 900, monthly: 0 },
+  { id: 'business-bundle', name: 'Business Branding Bundle', blurb: 'Logo Concepts plus card design, 500 printed cards, letterhead and email signature.', price: 1800, monthly: 0 },
+  { id: 'super-single', name: 'One-Page Website', blurb: 'Custom single-page site, mobile-friendly, with content and imagery.', price: 2500, monthly: 0 },
+  { id: 'mega-multi', name: 'Business Website', blurb: 'Custom site up to 10 pages with content, imagery and SEO foundations.', price: 4500, monthly: 0 },
+  { id: 'ecomm-monsta', name: 'Online Store', blurb: 'Custom ecommerce site up to 15 pages with catalogue and checkout.', price: 6000, monthly: 0 },
+  { id: 'essentials', name: 'Website plan — Essentials', blurb: 'NZ$900 setup, then a one-page site with hosting, updates and email support.', price: 900, monthly: 149 },
+  { id: 'growth', name: 'Website plan — Growth', blurb: 'NZ$900 setup, then a five-page site with hosting, updates, email support and 5% off design.', price: 900, monthly: 249 },
+  { id: 'pro', name: 'Website plan — Pro', blurb: 'NZ$900 setup, then a ten-page site with priority support and 10% off design.', price: 900, monthly: 599 }
 ];
 
 const ADDONS = [
-  { id: 'cards', name: 'Business cards', blurb: 'Design, print 500 and deliver', price: 400 },
-  { id: 'signage', name: 'Vehicle signage design', blurb: 'Wraps, decals and signwriting artwork', price: 800 },
-  { id: 'apparel', name: 'Apparel design', blurb: 'Shirts, hi-vis, caps and uniforms', price: 400 },
-  { id: 'hosting', name: 'cPanel web hosting', blurb: 'Per year', price: 300 },
-  { id: 'domain', name: 'Domain name', blurb: 'Per year', price: 50 },
-  { id: 'email', name: 'Email accounts', blurb: 'Per year', price: 150 }
+  { id: 'cards', name: 'Business cards', blurb: 'Design, printing and delivery of 500 cards.', price: 400 },
+  { id: 'signage', name: 'Vehicle signage artwork', blurb: 'Artwork for decals, wraps or signwriting.', price: 800 },
+  { id: 'apparel', name: 'Workwear artwork', blurb: 'Design for uniforms, hi-vis, shirts or caps.', price: 400 },
+  { id: 'hosting', name: 'Website hosting', blurb: 'Annual website hosting.', price: 300 },
+  { id: 'domain', name: 'Domain name', blurb: 'Annual domain registration.', price: 50 },
+  { id: 'email', name: 'Business email', blurb: 'Email on your own domain.', price: 150 }
 ];
 
 const state = { base: null, addons: {}, payNow: false };
 
-const money = n => AUD.format(n).replace('A$', '$');
+const money = n => NZD.format(n).replace('NZ$', '$');
 
 function baseById(id) { return BASES.find(b => b.id === id) || null; }
 
@@ -55,17 +56,17 @@ function quoteText() {
   const t = totals();
   const rows = t.lines.map(l => `  ${l.label.padEnd(34, '.')} ${money(l.amount)}${l.monthly ? ` + ${money(l.monthly)}/mo` : ''}`);
   return [
-    'FORGE DESIGN STUDIO — package quote',
-    new Date().toLocaleDateString('en-AU'),
+    'FORGE DESIGN STUDIO — project estimate',
+    new Date().toLocaleDateString('en-NZ'),
     '',
     ...rows,
     '',
-    `  One-off subtotal`.padEnd(37) + money(t.oneOff),
-    ...(t.monthly ? [`  Monthly`.padEnd(37) + `${money(t.monthly)}/mo`] : []),
+    `  One-off or setup estimate`.padEnd(37) + money(t.oneOff),
+    ...(t.monthly ? [`  Monthly estimate`.padEnd(37) + `${money(t.monthly)}/mo`] : []),
     ...(t.discount ? [`  Pay-now discount (3%)`.padEnd(37) + `-${money(t.discount)}`] : []),
-    `  Due today`.padEnd(37) + money(t.today),
+    `  Estimate total`.padEnd(37) + money(t.today),
     '',
-    'Demo quote from a local rebuild — no payment is taken.'
+    'Amounts are shown in NZD. Final pricing depends on the agreed project scope.'
   ].join('\n');
 }
 
@@ -160,7 +161,7 @@ export function initBuilder(openToast) {
     if (!t.lines.length) {
       const li = document.createElement('li');
       li.className = 'sum-empty';
-      li.textContent = 'Nothing selected yet — pick a package to start.';
+      li.textContent = 'Choose a package to see your estimated costs.';
       sumLines.appendChild(li);
     } else {
       for (const l of t.lines) {
@@ -173,12 +174,12 @@ export function initBuilder(openToast) {
     monthRow.hidden = !t.monthly;
     monthEl.textContent = `${money(t.monthly)}/mo`;
     saveEl.hidden = !t.discount;
-    saveEl.textContent = t.discount ? `You save ${money(t.discount)} by paying now.` : '';
+    saveEl.textContent = t.discount ? `Estimated upfront saving ${money(t.discount)}.` : '';
 
     const canOrder = !!state.base;
     reviewBtn.disabled = !canOrder;
     quoteBtn.disabled = !canOrder;
-    reviewBtn.textContent = canOrder ? 'Review order' : 'Pick a package first';
+    reviewBtn.textContent = canOrder ? 'Review estimate' : 'Choose a package first';
   }
 
   /* ---------- screens ---------- */
@@ -250,12 +251,12 @@ export function initBuilder(openToast) {
     const text = quoteText();
     try {
       await navigator.clipboard.writeText(text);
-      openToast && openToast('Quote copied to the clipboard.');
+      openToast && openToast('Estimate copied.');
     } catch {
       const ta = document.createElement('textarea');
       ta.value = text; document.body.appendChild(ta); ta.select();
       document.execCommand('copy'); ta.remove();
-      openToast && openToast('Quote copied.');
+      openToast && openToast('Estimate copied.');
     }
   });
 
@@ -266,9 +267,9 @@ export function initBuilder(openToast) {
     const notes = document.getElementById('cust-notes').value.trim();
     const id = 'FD-' + String(Date.now()).slice(-6);
     const body = [
-      'FORGE DESIGN STUDIO — demo order',
-      `Order ${id}`,
-      new Date().toLocaleString('en-AU'),
+      'FORGE DESIGN STUDIO — project estimate',
+      `Reference ${id}`,
+      new Date().toLocaleString('en-NZ'),
       '',
       name ? `Name:  ${name}` : null,
       email ? `Email: ${email}` : null,
@@ -276,15 +277,15 @@ export function initBuilder(openToast) {
       name || email || notes ? '' : null,
       ...t.lines.map(l => `${l.label} — ${money(l.amount)}${l.monthly ? ` + ${money(l.monthly)}/mo` : ''}`),
       '',
-      `Due today: ${money(t.today)}${t.monthly ? `, then ${money(t.monthly)}/mo` : ''}`,
-      t.discount ? `Includes 3% pay-now discount (${money(t.discount)})` : null,
+      `One-off or setup estimate: ${money(t.today)}${t.monthly ? `, then ${money(t.monthly)}/mo` : ''}`,
+      t.discount ? `Includes 3% upfront-payment discount (${money(t.discount)})` : null,
       '',
-      'Demo receipt — no payment was taken.'
+      'Estimate saved in this browser.'
     ].filter(x => x !== null).join('\n');
 
     try { localStorage.setItem('fd-last-order', body); } catch {}
     receipt.textContent = body;
-    doneSub.textContent = `${t.lines.length} item${t.lines.length === 1 ? '' : 's'} · due today ${money(t.today)}${t.monthly ? ` · then ${money(t.monthly)}/mo` : ''}`;
+    doneSub.textContent = `Estimate total ${money(t.today)}${t.monthly ? ` · then ${money(t.monthly)}/mo` : ''} · ${t.lines.length} line${t.lines.length === 1 ? '' : 's'}`;
     show('done');
   });
 
@@ -292,7 +293,7 @@ export function initBuilder(openToast) {
     const blob = new Blob([receipt.textContent], { type: 'text/plain' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `forge design studio-order-${Date.now()}.txt`;
+    a.download = `forge-design-studio-estimate-${Date.now()}.txt`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });

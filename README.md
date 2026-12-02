@@ -90,42 +90,22 @@ eComm Monsta $6,000, which this builder does not model yet.
 
 ## Logo
 
-The header on every page uses `assets/img/forge-logo-option-2-white.svg`; its
-192×38 CSS box is 20% smaller than the earlier 240×48 setting. The footer keeps
-the standalone `forge-emblem-ivory.svg` with a 26px gap above the address.
-The same option-2 artwork is used by the hero-card and CTA textures through
-`js/logo-texture.js`, which repaints the supplied white SVG for each surface.
-The shared chrome source is `tools/gen_pages.py`; patch it as well as the rendered
-HTML when changing the logo.
+Every page loads the Forge Design Studio lockup from `assets/img/forge-header-ivory.svg`
+(nav 32px, footer 26px). `forge-lockup-ink.svg` is used for the ink-on-white hero card
+and `forge-emblem-ink.svg` is kept for square placements. `js/logo-texture.js` handles
+both kinds of source: the captured Forge Design Studio stickers (opaque with the glyph punched
+out of the alpha channel) and normal logo files such as these SVGs (glyph carried in
+alpha). Swap the three files in `assets/img/forge-*.svg` to re-brand, and change
+`alt="Forge Design Studio"` in `tools/gen_pages.py` with it.
 
 ## Home page
 
 `index.html` is the three.js home: seven scenes, the rotating logo card, the work
-cards in depth and the CTA disc. Scene code lives in `js/three-*.js` and is driven
-by `js/home-volt.js`.
+cards in depth and the CTA disc, driven by `js/main.js`. It shares `css/style.css`
+and `css/pages.css` with the inner pages, so the whole site is one visual system.
 
-### VoltAgent styling (current home)
-
-`index.html` carries `body.volt` and loads `css/volt.css` last, after
-`css/style.css` and `css/pages.css`. The three files are:
-`css/volt.css` (system), `js/home-volt.js` (identical to `main.js` except the nav
-gets a `.scrolled` class instead of an inline dark gradient), and the `body.volt`
-class plus font/link tags in `index.html`.
-
-Tokens come from `DESIGN-voltagent.md`: canvas `#101010`, single accent
-`#00d992`, text `#f2f2f2`/`#bdbdbd`/`#8b949e`, hairline `#3d3a39`, Inter 400 at
-60/36 with `-0.65/-0.9px`, radii 6px (buttons) / 8px (cards) / pill (tags), no
-shadows — hairlines only.
-
-To revert to the approved design in one step:
-
-```bash
-git restore --source=v1.0.0 --staged --worktree .
-git commit -m "Restore approved build v1.0.0" && git push
-```
-
-The earlier Raycast and GSAP home skins are parked in `_archive/`; the Clay
-experiment was deleted.
+The two alternative home skins (Raycast and GSAP) were removed from the site and
+parked in `_archive/` — nothing links to them.
 
 ## Palette
 

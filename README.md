@@ -101,20 +101,31 @@ HTML when changing the logo.
 ## Home page
 
 `index.html` is the three.js home: seven scenes, the rotating logo card, the work
-cards in depth and the CTA disc, driven by `js/main.js`. It shares `css/style.css`
-and `css/pages.css` with the inner pages, so the whole site is one visual system.
+cards in depth and the CTA disc. Scene code lives in `js/three-*.js` and is driven
+by `js/home-volt.js`.
 
-The two alternative home skins (Raycast and GSAP) were removed from the site and
-parked in `_archive/` — nothing links to them.
+### VoltAgent styling (current home)
 
-### Clay homepage experiment
+`index.html` carries `body.volt` and loads `css/volt.css` last, after
+`css/style.css` and `css/pages.css`. The three files are:
+`css/volt.css` (system), `js/home-volt.js` (identical to `main.js` except the nav
+gets a `.scrolled` class instead of an inline dark gradient), and the `body.volt`
+class plus font/link tags in `index.html`.
 
-`home-clay.html` is an isolated homepage preview. It keeps the live content,
-three.js scenes, service links, review carousel, responsive drawer and package
-builder, but loads `css/clay.css` last under `body.clay` and uses
-`js/home-clay.js` so the warm-paper navigation is not replaced on scroll. The
-approved `index.html` remains unchanged; removing the preview means removing
-these three Clay files together.
+Tokens come from `DESIGN-voltagent.md`: canvas `#101010`, single accent
+`#00d992`, text `#f2f2f2`/`#bdbdbd`/`#8b949e`, hairline `#3d3a39`, Inter 400 at
+60/36 with `-0.65/-0.9px`, radii 6px (buttons) / 8px (cards) / pill (tags), no
+shadows — hairlines only.
+
+To revert to the approved design in one step:
+
+```bash
+git restore --source=v1.0.0 --staged --worktree .
+git commit -m "Restore approved build v1.0.0" && git push
+```
+
+The earlier Raycast and GSAP home skins are parked in `_archive/`; the Clay
+experiment was deleted.
 
 ## Palette
 

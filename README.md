@@ -90,13 +90,13 @@ eComm Monsta $6,000, which this builder does not model yet.
 
 ## Logo
 
-Every page loads the Forge Design Studio lockup from `assets/img/forge-header-ivory.svg`
-(nav 32px, footer 26px). `forge-lockup-ink.svg` is used for the ink-on-white hero card
-and `forge-emblem-ink.svg` is kept for square placements. `js/logo-texture.js` handles
-both kinds of source: the captured Forge Design Studio stickers (opaque with the glyph punched
-out of the alpha channel) and normal logo files such as these SVGs (glyph carried in
-alpha). Swap the three files in `assets/img/forge-*.svg` to re-brand, and change
-`alt="Forge Design Studio"` in `tools/gen_pages.py` with it.
+The header on every page uses `assets/img/forge-logo-option-2-white.svg`; its
+192×38 CSS box is 20% smaller than the earlier 240×48 setting. The footer keeps
+the standalone `forge-emblem-ivory.svg` with a 26px gap above the address.
+The same option-2 artwork is used by the hero-card and CTA textures through
+`js/logo-texture.js`, which repaints the supplied white SVG for each surface.
+The shared chrome source is `tools/gen_pages.py`; patch it as well as the rendered
+HTML when changing the logo.
 
 ## Home page
 
@@ -106,6 +106,15 @@ and `css/pages.css` with the inner pages, so the whole site is one visual system
 
 The two alternative home skins (Raycast and GSAP) were removed from the site and
 parked in `_archive/` — nothing links to them.
+
+### Clay homepage experiment
+
+`home-clay.html` is an isolated homepage preview. It keeps the live content,
+three.js scenes, service links, review carousel, responsive drawer and package
+builder, but loads `css/clay.css` last under `body.clay` and uses
+`js/home-clay.js` so the warm-paper navigation is not replaced on scroll. The
+approved `index.html` remains unchanged; removing the preview means removing
+these three Clay files together.
 
 ## Palette
 

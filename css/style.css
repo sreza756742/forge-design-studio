@@ -297,7 +297,7 @@ p { margin: 0; }
   .ptile { min-height: 280px; }
   .empire { grid-template-columns: 1fr; }
   .studio { grid-template-columns: 1fr; }
-  .studio-photo img { aspect-ratio: 16/10; }
+  .studio-photo img { aspect-ratio: 16/10; object-position: 50% 32%; }
   .nav-links { display: none; }
 }
 @media (max-width: 860px) {
